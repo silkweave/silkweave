@@ -39,6 +39,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '7.4.0',
+    date: '2026-12-10',
+    summary: 'Send your own MCP server instructions.',
+    changes: [
+      {
+        type: 'feature',
+        text: '`silkweave({ instructions })` sends server-wide rules in the MCP `initialize` result from every MCP adapter (`stdio`, `http`, `mcpTransport`, `edge`, NestJS `mcp()`, Next.js `app.mcp()`). With skills served, your text comes first, then the skills pointer.',
+        commit: 'd322969'
+      }
+    ]
+  },
+  {
     version: '7.3.0',
     date: '2026-11-12',
     summary: 'Bind OAuth grants to the consent they came from.',
