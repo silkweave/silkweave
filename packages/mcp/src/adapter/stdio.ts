@@ -8,6 +8,7 @@ import {
   validateActionDisposition,
   assertZodV4Schemas
 } from '@silkweave/core'
+import { serverInstructions } from '../handlers/mcpServer.js'
 import { registerTools } from '../handlers/registerTools.js'
 import { prepareSkills } from '../handlers/skills.js'
 
@@ -47,6 +48,7 @@ export const stdio: AdapterFactory<StdioAdapterOptions | void> = (adapterOptions
         all.forEach(validateActionDisposition)
         // serveStdio may call the factory more than once (a discarded
         // `server/discover` probe, then the connection), so build per call.
+        const instructions = serverInstructions(options.instructions, serving?.instructions)
         const factory = () => {
           const server = new McpServer(
             {
@@ -56,7 +58,7 @@ export const stdio: AdapterFactory<StdioAdapterOptions | void> = (adapterOptions
             },
             {
               capabilities: { tools: {}, logging: {}, ...(serving ? { resources: {} } : {}) },
-              ...(serving ? { instructions: serving.instructions } : {})
+              ...(instructions ? { instructions } : {})
             }
           )
           registerTools(server, all, context, {

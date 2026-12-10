@@ -114,6 +114,7 @@ export const trpc = createTRPCClient<AppRouter>({
 | Option | Type | Description |
 |--------|------|-------------|
 | `name` / `description` / `version` | `string` | Server identity (`SilkweaveOptions`). |
+| `instructions` | `string?` | MCP server instructions sent by `app.mcp()` in the `initialize` result. |
 | `actions` | `Action[]` | The action set projected onto every surface. |
 
 Returns a `SilkweaveApp` with `.mcp()`, `.trpc()`, and a type-only `Router`

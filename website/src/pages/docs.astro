@@ -721,6 +721,18 @@ await silkweave({ name: 'my-server', version: '1.0.0' })
       <li>Logging is forwarded via MCP <code>notifications/message</code></li>
       <li>Progress is reported via MCP <code>notifications/progress</code> (and <a href="#streaming">streaming actions</a> deliver one notification per chunk when the client sends <code>_meta.progressToken</code>; see the AI-host caveat in that section)</li>
     </ul>
+    <p><strong>Server instructions:</strong> set <code>instructions</code> on <code>silkweave({'{ ... }'})</code> to send server-wide rules in the MCP <code>initialize</code> result, which hosts put in the model's context. Every MCP adapter honors it (<code>stdio</code>, <code>http</code>, <code>mcpTransport</code>, <code>edge</code>, NestJS <code>mcp()</code>, Next.js <code>app.mcp()</code>). When <a href="#skills">skills</a> are also served, the skills pointer follows your text.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span>server.ts</span></div>
+      <pre><code set:html={hl(`await silkweave({
+  name: 'device',
+  version: '1.0.0',
+  instructions: 'The phone belongs to a person: ask before launching apps. Call Status first.'
+})
+  .adapter(stdio())
+  .actions(deviceActions)
+  .start()`)} /></pre>
+    </div>
   </section>
 
   <section id="adapter-mcp-http">

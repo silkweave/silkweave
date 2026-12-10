@@ -24,6 +24,22 @@ await silkweave({ name: 'my-tools', description: 'My Tools', version: '1.0.0' })
   .start()
 ```
 
+#### Server instructions
+
+Set `instructions` on `silkweave()` to send server-wide usage rules in the MCP `initialize` result (hosts put them in the model's context). Every MCP adapter honors it - `stdio()`, `http()`, `mcpTransport()`, `@silkweave/edge`, nestjs `mcp()`, nextjs `app.mcp()`. When `skills` are also served, the result is your text first, then the skills pointer (and the pointer stays hidden when a `filterActions` filter drops the skill tools; your text is always sent).
+
+```typescript
+await silkweave({
+  name: 'device',
+  description: 'Drive a phone',
+  version: '1.0.0',
+  instructions: 'The phone belongs to a person: ask before launching apps. Call Status first.'
+})
+  .adapter(stdio())
+  .actions(deviceActions)
+  .start()
+```
+
 Configure in Claude Desktop or Claude Code:
 
 ```json

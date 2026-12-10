@@ -74,6 +74,29 @@ describe('edge skills serving', () => {
     expect(body.result.instructions).toContain('silkweave skills sync')
   })
 
+  it('puts the server instructions before the skills pointer', async () => {
+    const app = edge({ legacy: true, enableJsonResponse: true, skills })
+    await app
+      .adapter(
+        { name: 'test', description: 'test', version: '0.0.0', instructions: 'Call Status first.' },
+        createContext()
+      )
+      .start([hello])
+    const body = (await (
+      await jsonFromSse(app).handler(
+        post(
+          rpc('initialize', {
+            protocolVersion: '2025-06-18',
+            capabilities: {},
+            clientInfo: { name: 'test-client', version: '0.0.0' }
+          })
+        )
+      )
+    ).json()) as { result: { instructions?: string } }
+    expect(body.result.instructions?.startsWith('Call Status first.\n\n')).toBe(true)
+    expect(body.result.instructions).toContain('deploy-checklist')
+  })
+
   it('serves skill files as skill:// resources', async () => {
     const app = await startEdge()
     const listing = (await (await app.handler(post(rpc('resources/list')))).json()) as {

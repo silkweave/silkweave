@@ -1000,6 +1000,8 @@ interface SilkweaveOptions {
   name: string          // Server/app name
   description: string   // Human-readable description
   version: string       // Semantic version
+  instructions?: string // MCP server instructions (initialize result), all MCP adapters
+  lint?: boolean        // Dev-time action linter on start() (default true)
 }
 
 interface Silkweave {
